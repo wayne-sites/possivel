@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1012">
+  <meta name="description" content="Portal Wayne: um ponto de entrada para os sites e projetos digitais do ecossistema Wayne.">
+  <title>WAYNE — Portal do Ecossistema</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1012;--surface:#11191c;--surface2:#172226;--line:#26363b;--text:#edf4f2;--muted:#9aaead;--mint:#9df0d0;--cyan:#8cdbe7;--amber:#f0c47f;--red:#f08f8f;--radius:22px;--shadow:0 24px 80px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 84% -10%,#16404a55,transparent 65%),radial-gradient(700px 400px at -10% 18%,#24614e35,transparent 65%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em}.mark{width:40px;height:40px;border:1px solid #9df0d078;border-radius:13px;display:grid;place-items:center;color:var(--mint);font-size:19px;box-shadow:inset 0 0 25px #9df0d018}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.24em;font-weight:700;margin-top:-3px}.nav{display:flex;gap:24px;color:var(--muted);font-size:13px}.nav a:hover{color:var(--mint)}.header-meta{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+    .hero{padding:76px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 15px var(--mint)}h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.065em;line-height:.99;margin:19px 0 20px;max-width:760px}h1 span{color:var(--mint)}.hero p{max-width:610px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}.hero-panel{background:linear-gradient(145deg,#172529,#101719);border:1px solid #385056;border-radius:28px;padding:27px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-panel:before{content:"";position:absolute;width:260px;height:260px;right:-110px;top:-120px;border:1px solid #9df0d033;border-radius:50%;box-shadow:0 0 0 25px #9df0d00a,0 0 0 55px #9df0d008}.panel-label{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.panel-title{font-size:23px;font-weight:800;letter-spacing:-.04em;margin:8px 0 20px}.panel-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0a1113a8;border:1px solid #ffffff12;border-radius:16px;padding:15px}.stat b{display:block;font-size:24px;color:var(--mint);letter-spacing:-.04em}.stat span{font-size:11px;color:var(--muted)}.panel-foot{margin-top:18px;color:#b9ceca;font-size:11px;display:flex;align-items:center;gap:9px}.panel-foot i{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:30px 0 19px}.section-head h2{font-size:27px;letter-spacing:-.045em;margin:5px 0 0}.section-head p{margin:0;color:var(--muted);font-size:13px}.section-kicker{font-size:10px;letter-spacing:.18em;color:var(--mint);font-weight:800;text-transform:uppercase}.tools{display:flex;gap:10px;align-items:center;margin-bottom:18px}.search{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--text);font:inherit;font-size:13px;outline:none}.search:focus{border-color:#80d8c0}.filter{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--text);font:inherit;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(150deg,#152024,#0f1719);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;min-height:270px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#64877f}.card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #9df0d010;border-radius:50%;right:-90px;top:-95px;pointer-events:none}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.symbol{width:42px;height:42px;border-radius:14px;background:#9df0d010;border:1px solid #9df0d03a;color:var(--mint);display:grid;place-items:center;font-size:19px;font-weight:900}.status{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:6px 10px;font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;border:1px solid #ffffff18;color:var(--muted)}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status.ready{color:var(--mint);background:#9df0d00b;border-color:#9df0d033}.status.warn{color:var(--amber);background:#f0c47f0b;border-color:#f0c47f33}.status.hold{color:var(--red);background:#f08f8f0b;border-color:#f08f8f33}.status.plan{color:var(--cyan);background:#8cdbe70b;border-color:#8cdbe733}.card h3{font-size:22px;letter-spacing:-.04em;margin:20px 0 6px}.card p{color:var(--muted);font-size:12px;line-height:1.7;margin:0 0 17px;max-width:520px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;margin-bottom:16px}.tag{font-size:9px;color:#b8c9c7;background:#ffffff08;border:1px solid #ffffff12;border-radius:8px;padding:5px 8px}.action{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--mint);margin-top:2px}.action span{font-size:16px;transition:transform .2s}.action:hover span{transform:translate(3px,-2px)}.action.disabled{color:#718481;cursor:not-allowed}
+    .planned{margin-top:64px}.planned-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.planned-card{padding:18px;border:1px dashed #3b4d51;border-radius:17px;background:#10171988}.planned-card h3{font-size:15px;margin:0 0 7px}.planned-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.65}.planned-card small{display:block;color:var(--amber);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:13px}
+    .transparency{margin:65px 0 0;padding:25px;border:1px solid #385056;border-radius:23px;background:linear-gradient(120deg,#112022,#101719)}.transparency h2{font-size:20px;letter-spacing:-.03em;margin:0 0 7px}.transparency p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}.legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:16px}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:7px}.legend i{width:7px;height:7px;border-radius:50%;background:var(--mint)}.legend .a{background:var(--amber)}.legend .r{background:var(--red)}.footer{margin-top:70px;border-top:1px solid #ffffff12;padding:25px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#80928f;font-size:10px}.footer b{color:#cbd9d6;letter-spacing:.14em}.empty{display:none;padding:22px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;text-align:center;font-size:13px;grid-column:1/-1}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;padding-top:55px}.hero-panel{max-width:600px}.grid{grid-template-columns:1fr 1fr}.nav{display:none}.planned-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}.top{padding:17px 0}.header-meta{font-size:9px;padding:7px 9px}.hero{padding:48px 0 38px}h1{font-size:48px}.hero p{font-size:14px}.section-head{display:block}.section-head h2{font-size:23px}.section-head p{margin-top:5px}.tools{flex-wrap:wrap}.search{flex-basis:100%}.filter{flex:1}.grid{grid-template-columns:1fr}.card{min-height:245px;padding:19px}.planned{margin-top:48px}.planned-grid{grid-template-columns:1fr}.transparency{padding:20px}.footer{display:block;line-height:2.2}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#inicio" aria-label="Portal Wayne início"><span class="mark">W</span><span>WAYNE<small>PORTAL DO ECOSSISTEMA</small></span></a>
+      <nav class="nav" aria-label="Navegação"><a href="#sites">Sites</a><a href="#em-breve">Em desenvolvimento</a><a href="#transparencia">Status</a></nav>
+      <span class="header-meta">AUDITORIA · 05 DEZ 2026</span>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div>
+          <span class="eyebrow"><i class="dot"></i> UM PONTO DE ENTRADA</span>
+          <h1>Projetos diferentes.<br><span>Um só portal.</span></h1>
+          <p>Encontre os sites e produtos digitais do ecossistema Wayne em um único lugar. Cada cartão mostra o estado conhecido do projeto — sem transformar protótipo ou deploy antigo em promessa de disponibilidade.</p>
+        </div>
+        <aside class="hero-panel">
+          <div class="panel-label">ECOSSISTEMA WAYNE</div>
+          <div class="panel-title">Acesso organizado. Status transparente.</div>
+          <div class="panel-stats">
+            <div class="stat"><b>04</b><span>projetos web identificados</span></div>
+            <div class="stat"><b>03</b><span>links externos cadastrados</span></div>
+            <div class="stat"><b>01</b><span>portal central independente</span></div>
+            <div class="stat"><b>05/12</b><span>data desta revisão documental</span></div>
+          </div>
+          <div class="panel-foot"><i></i> Os estados refletem evidências de repositório e plataforma, não monitoramento contínuo de uptime.</div>
+        </aside>
+      </section>
+
+      <section id="sites">
+        <div class="section-head">
+          <div><span class="section-kicker">CATÁLOGO DIGITAL</span><h2>Sites e plataformas</h2><p>Links identificados na auditoria. A disponibilidade HTTP não foi certificada em todos.</p></div>
+        </div>
+        <div class="tools">
+          <input class="search" id="search" type="search" placeholder="Buscar por nome ou categoria..." aria-label="Buscar projetos">
+          <select class="filter" id="filter" aria-label="Filtrar status"><option value="all">Todos os status</option><option value="ready">Deploy histórico READY</option><option value="warn">Verificação pendente</option><option value="hold">Bloqueio identificado</option></select>
+        </div>
+        <div class="grid" id="project-grid">
+          <article class="card" data-status="warn" data-search="nexus brasil sites wayne portal serviços studio automações">
+            <div class="card-top"><span class="symbol">N</span><span class="status warn">Build atual falhou</span></div>
+            <h3>Nexus Brasil · Sites-Wayne</h3>
+            <p>Plataforma central com módulos de serviços, Studio, ferramentas, Builder, automações e portfólio de sites. O domínio Vercel está cadastrado e verificado; o último deployment principal consultado, de 11/10/2026, falhou na instalação de dependências. A produção READY anterior é de 04/10/2026 e pertence a um commit anterior.</p>
+            <div class="meta"><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">Supabase</span><span class="tag">Produção anterior READY</span></div>
+            <a class="action" href="https://sites-wayne.vercel.app" target="_blank" rel="noopener noreferrer">Abrir Nexus Brasil <span>↗</span></a>
+          </article>
+
+          <article class="card" data-status="warn" data-search="barbearia wayne site institucional agendamento">
+            <div class="card-top"><span class="symbol">BW</span><span class="status warn">Rota no código</span></div>
+            <h3>Barbearia Wayne</h3>
+            <p>Site institucional premium identificado como rota do projeto Sites-Wayne. A página existe no repositório; a resposta HTTP da rota não foi confirmada separadamente nesta auditoria.</p>
+            <div class="meta"><span class="tag">Site institucional</span><span class="tag">Rota identificada</span><span class="tag">Deploy não revalidado</span></div>
+            <a class="action" href="https://sites-wayne.vercel.app/barbearia-wayne" target="_blank" rel="noopener noreferrer">Abrir Barbearia Wayne <span>↗</span></a>
+          </article>
+
+          <article class="card" data-status="hold" data-search="possivel possível rede social marketplace comunidade ia aplicativo mobile">
+            <div class="card-top"><span class="symbol">P</span><span class="status hold">Backend pausado</span></div>
+            <h3>Possível</h3>
+            <p>Plataforma social e marketplace com projeto web e aplicativo Expo/React Native. O workflow GitHub Pages teve deploy bem-sucedido em 04/10/2026; o projeto Supabase configurado no frontend foi encontrado como INACTIVE. Operações de login, feed, IA e pagamentos precisam de backend ativo e validação antes de uso.</p>
+            <div class="meta"><span class="tag">Web + Android</span><span class="tag">GitHub Pages histórico</span><span class="tag">Supabase INACTIVE</span></div>
+            <a class="action" href="https://github.com/wayne-sites/possivel" target="_blank" rel="noopener noreferrer">Ver projeto e código <span>↗</span></a>
+          </article>
+
+          <article class="card" data-status="warn" data-search="vitrine achadinhos shopee afiliados catalogo produtos ofertas">
+            <div class="card-top"><span class="symbol">S</span><span class="status warn">Domínio no CNAME</span></div>
+            <h3>Vitrine de Achadinhos Shopee</h3>
+            <p>Catálogo estático com busca, filtros e paginação, baseado em um arquivo compactado de produtos de aproximadamente 18 MB. O CNAME aponta para Netlify, enquanto o README também documenta publicação no GitHub Pages. É necessário reconciliar a hospedagem e confirmar o domínio.</p>
+            <div class="meta"><span class="tag">Afiliados</span><span class="tag">Catálogo estático</span><span class="tag">18 MB de dados</span><span class="tag">Host a confirmar</span></div>
+            <a class="action" href="https://vitrine-shope.netlify.app" target="_blank" rel="noopener noreferrer">Abrir domínio registrado <span>↗</span></a>
+          </article>
+        </div>
+        <div class="empty" id="empty">Nenhum projeto corresponde ao filtro.</div>
+      </section>
+
+      <section class="planned" id="em-breve">
+        <div class="section-head"><div><span class="section-kicker">ROADMAP</span><h2>Em desenvolvimento</h2><p>Iniciativas sem endereço público validado nesta auditoria.</p></div></div>
+        <div class="planned-grid">
+          <article class="planned-card"><h3>Floricultura · Moema, MG</h3><p>Landing page comercial solicitada. A regra de entrega exclusiva em Moema, Minas Gerais, deve ser mantida no catálogo, checkout e comunicação.</p><small>Sem URL publicada verificada</small></article>
+          <article class="planned-card"><h3>Wayne ReNew</h3><p>Protótipo de inventário e fluxo de recondicionamento. Os dados estão no localStorage do navegador; não há API, autenticação ou banco compartilhado.</p><small>Protótipo local — não produção</small></article>
+          <article class="planned-card"><h3>Wayne Autopilot</h3><p>O repositório homônimo foi encontrado vazio. O papel de automação aparece em partes do ecossistema Sites-Wayne, mas não há app separado comprovado.</p><small>Repositório vazio</small></article>
+        </div>
+      </section>
+
+      <section class="transparency" id="transparencia">
+        <h2>Como ler os status</h2>
+        <p>“Deploy histórico READY” significa que uma implantação anterior terminou com sucesso. “Rota no código” significa que existe uma página no repositório, não que o endereço esteja respondendo agora. “Backend pausado” significa que a plataforma vinculada foi encontrada em estado INACTIVE. Este portal não faz health checks contínuos e não declara uptime sem medição.</p>
+        <div class="legend"><span><i></i> Evidência positiva no histórico</span><span><i class="a"></i> Precisa de nova verificação</span><span><i class="r"></i> Bloqueio identificado</span></div>
+      </section>
+    </main>
+    <footer class="footer"><span><b>WAYNE</b> · PORTAL DO ECOSSISTEMA</span><span>Conteúdo revisado em 05/12/2026 · Status sujeitos a nova auditoria</span></footer>
+  </div>
+  <script>
+    (() => {
+      const search = document.getElementById('search');
+      const filter = document.getElementById('filter');
+      const cards = [...document.querySelectorAll('#project-grid .card')];
+      const empty = document.getElementById('empty');
+      function apply() {
+        const q = search.value.trim().toLocaleLowerCase('pt-BR');
+        const status = filter.value;
+        let visible = 0;
+        cards.forEach(card => {
+          const matchesText = !q || card.dataset.search.includes(q) || card.innerText.toLocaleLowerCase('pt-BR').includes(q);
+          const matchesStatus = status === 'all' || card.dataset.status === status;
+          card.hidden = !(matchesText && matchesStatus);
+          if (!card.hidden) visible++;
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      }
+      search.addEventListener('input', apply);
+      filter.addEventListener('change', apply);
+    })();
+  </script>
+</body>
+</html>
