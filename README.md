@@ -13,7 +13,7 @@ Plataforma social para publicar, conversar, seguir pessoas, vender ou trocar ite
 - mensagens privadas com Supabase Realtime;
 - marketplace com venda/troca, imagens, limites por plano e checkout protegido;
 - causas/projetos com meta, valor arrecadado e apoios;
-- assinatura Possível Pro por **R$ 29,99/mês**;
+- assinatura Possível Pro por **R$ 15,99/mês**;
 - chamadas privadas de áudio/vídeo preparadas para Daily;
 - denúncias, RLS, Storage e rate limiting no banco;
 - Possível IA com o recurso **Mapa do Possível**.
@@ -44,10 +44,9 @@ Nenhuma chave de IA deve ser colocada no site ou no aplicativo.
 
 Para um projeto novo:
 1. Execute `supabase-schema.sql`.
-2. Em seguida execute `supabase/migrations/202608080001_ai_security_hardening.sql`.
+2. Aplique todas as migrations de `supabase/migrations/` em ordem cronológica.
 
-Para o projeto atual, que já executou `supabase-schema.sql`, execute **somente**:
-`supabase/migrations/202608080001_ai_security_hardening.sql`.
+Para o projeto atual, não execute o schema novamente. Aplique somente as migrations ainda pendentes, também em ordem cronológica. A migration `20261209130000_possivel_trigger_rpc_hardening.sql` remove a execução direta de funções usadas exclusivamente por triggers e fixa o `search_path` do trigger de atualização; o comportamento dos triggers permanece igual.
 
 Depois:
 1. Em Authentication > URL Configuration, adicione:
@@ -66,7 +65,7 @@ Obrigatórios para pagamentos/chamadas:
 - `PAYMENT_WEBHOOK_URL`
 - `DAILY_API_KEY`
 
-O preço mensal do Possível Pro está definido no backend como **R$ 29,99**.
+O preço mensal do Possível Pro está definido no backend como **R$ 15,99**.
 
 A chave `service_role`, senha do banco e tokens privados nunca devem ser colocados no frontend.
 
