@@ -1,0 +1,47 @@
+-- Restrict owner-only and private data RLS policies to signed-in users.
+-- Public SELECT policies on the social feed, profiles, active listings, causes,
+-- public likes/comments and public media intentionally remain available to anon.
+BEGIN;
+ALTER POLICY calls_insert_host ON public.call_sessions TO authenticated;
+ALTER POLICY calls_select_participants ON public.call_sessions TO authenticated;
+ALTER POLICY calls_update_host ON public.call_sessions TO authenticated;
+ALTER POLICY causes_delete_own ON public.causes TO authenticated;
+ALTER POLICY causes_insert_own ON public.causes TO authenticated;
+ALTER POLICY causes_update_own ON public.causes TO authenticated;
+ALTER POLICY comments_delete_own ON public.comments TO authenticated;
+ALTER POLICY comments_insert_own ON public.comments TO authenticated;
+ALTER POLICY comments_update_own ON public.comments TO authenticated;
+ALTER POLICY follows_delete_own ON public.follows TO authenticated;
+ALTER POLICY follows_insert_own ON public.follows TO authenticated;
+ALTER POLICY listings_delete_own ON public.listings TO authenticated;
+ALTER POLICY listings_insert_own ON public.listings TO authenticated;
+ALTER POLICY listings_update_own ON public.listings TO authenticated;
+ALTER POLICY messages_delete_sender ON public.messages TO authenticated;
+ALTER POLICY messages_insert_sender ON public.messages TO authenticated;
+ALTER POLICY messages_select_participants ON public.messages TO authenticated;
+ALTER POLICY messages_update_receiver ON public.messages TO authenticated;
+ALTER POLICY notifications_delete_own ON public.notifications TO authenticated;
+ALTER POLICY notifications_select_own ON public.notifications TO authenticated;
+ALTER POLICY notifications_update_own ON public.notifications TO authenticated;
+ALTER POLICY payments_insert_own ON public.payments TO authenticated;
+ALTER POLICY payments_select_own ON public.payments TO authenticated;
+ALTER POLICY entitlements_select_authenticated ON public.plan_entitlements TO authenticated;
+ALTER POLICY likes_delete_own ON public.post_likes TO authenticated;
+ALTER POLICY likes_insert_own ON public.post_likes TO authenticated;
+ALTER POLICY posts_delete_own ON public.posts TO authenticated;
+ALTER POLICY posts_insert_own ON public.posts TO authenticated;
+ALTER POLICY posts_update_own ON public.posts TO authenticated;
+ALTER POLICY profiles_delete_own ON public.profiles TO authenticated;
+ALTER POLICY profiles_insert_own ON public.profiles TO authenticated;
+ALTER POLICY profiles_update_own ON public.profiles TO authenticated;
+ALTER POLICY reports_insert_own ON public.reports TO authenticated;
+ALTER POLICY reports_select_own ON public.reports TO authenticated;
+ALTER POLICY subscriptions_select_own ON public.subscriptions TO authenticated;
+ALTER POLICY usage_select_own ON public.usage_counters TO authenticated;
+ALTER POLICY blocks_delete_own ON public.user_blocks TO authenticated;
+ALTER POLICY blocks_insert_own ON public.user_blocks TO authenticated;
+ALTER POLICY blocks_select_own ON public.user_blocks TO authenticated;
+ALTER POLICY media_delete_own ON storage.objects TO authenticated;
+ALTER POLICY media_insert_own ON storage.objects TO authenticated;
+ALTER POLICY media_update_own ON storage.objects TO authenticated;
+COMMIT;
